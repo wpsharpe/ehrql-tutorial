@@ -34,27 +34,64 @@ questions[0].check(
 
 # Question 1
 # Create a patient series containing the date of each patient's earliest diabetes diagnosis.
-questions[1].check(...)
+# Create a patient series containing the date of each patient's earliest diabetes diagnosis.
+questions[1].check(
+    
+        clinical_events
+            .where(clinical_events.snomedct_code.is_in(diabetes_codes))
+            .sort_by(clinical_events.date)
+            .first_for_patient()
+            .date
+    )
+
+
+
 # If you need a hint for this, or any other, question, just uncomment (remove the #) from the following line:
-# questions[1].hint()
+#questions[1].hint()
 
 # Question 2
 # Create a patient series containing the date of each patient's earliest structured education
 # programme referral. (Use the referral_code codelist.)
-questions[2].check(...)
+questions[2].check(clinical_events
+            .where(clinical_events.snomedct_code.is_in(referral_codes))
+            .sort_by(clinical_events.date)
+            .first_for_patient()
+            .date
+    )
 # questions[2].hint()
 
 # Question 3
 # Create a boolean patient series indicating whether the date of each patient's earliest diabetes
 # diagnosis was between 1st April 2023 and 31st March 2024. If the patient does not have a
 # diagnosis, the value for in this series should be False.
-questions[3].check(...)
+
+#create
+questions[3].check(
+                   
+dm_earliest_diagnosis_date = (
+    clinical_events
+        .where(clinical_events.snomedct_code.is_in(diabetes_codes))
+        .sort_by(clinical_events.date)
+        .first_for_patient()
+        .date
+)
+dm_first_dx_in_window = (
+    dm_earliest_diagnosis_date.is_not_null()
+    & (dm_earliest_diagnosis_date >= "2023-04-01")
+    & (dm_earliest_diagnosis_date <= "2024-03-31")
+))
+
+
+
+#)
 # questions[3].hint()
 
 # Question 4
 # Create a patient series indicating the number of months between a patient's earliest diagnosis
 # and their earliest referral.
-questions[4].check(...)
+questions[4].check(
+    
+    )
 # questions[4].hint()
 
 # Question 5
